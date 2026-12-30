@@ -1,60 +1,56 @@
-# 📱 Lumify — Scrolling Text Display App
+# 📱 Lumify: Scrolling Text Display
 
-Lumify is a lightweight web-based app that displays customizable scrolling text in a fullscreen, teleprompter-style interface. It is designed for presentations, events, notifications, or creative displays where continuous scrolling text is needed.
+Lumify is a small web app that turns your screen into a glowing, scrolling sign. Type a message, pick a color, and it scrolls across the full screen. It works well for events, pickups, announcements or getting someone's attention across a room.
 
-🌐 Live Demo: https://anshi2208.github.io/Lumify/
+🌐 **[Live demo](https://anshi2208.github.io/Lumify/)**, with nothing to install
 
 ---
 
 ## ✨ Features
 
-- 🖥️ Fullscreen immersive display  
-- 🔤 Custom user input text  
-- 🎨 Adjustable text color  
-- 🔁 Continuous infinite vertical scrolling  
-- 📦 Seamless repeated text blocks (no gaps)  
-- 📱 Mobile-friendly responsive design  
-- ⚡ Smooth animation using `requestAnimationFrame`  
-- 🔄 Screen switching between input and display modes  
+- 🔤 Your own message, shown in large text on one line
+- 🎨 Any text color, with a matching glow
+- 🖥️ Fullscreen display, in browsers that support it
+- 🔁 Continuous scrolling from right to left
+- 📱 Works on phones and computers
 
 ---
 
-## 🚀 How It Works
+## 🚀 How to use it
 
-1. Enter your desired text in the input box  
-2. Choose a text color  
-3. Click **Next**  
-4. The app will:
-   - Switch to fullscreen mode (if supported)
-   - Transition to the display screen
-   - Start vertical scrolling automatically  
-5. The text is duplicated into multiple stacked blocks to create a seamless infinite scrolling loop  
+1. Enter your message.
+2. Choose a text color.
+3. Click **Next** to start the display.
+4. Click or tap anywhere on the display to go back and edit your message.
 
 ---
 
-## 📱 Usage
+## 🔁 How it works
 
-👉 No installation required  
-👉 Just open the app in your browser:
+- The message starts just past the right edge of the screen and moves left with a CSS `translateX` transform.
+- `requestAnimationFrame` updates the position on every frame, which keeps the motion smooth.
+- When the whole message has left the screen, it starts again from the right.
 
-https://anshi2208.github.io/lumify/
+To change the scrolling speed, edit this line in `script.js`. A larger number scrolls faster.
 
----
-
-## 🔁 Scrolling Mechanism
-
-- The text is rendered in multiple repeated blocks  
-- These blocks are stacked vertically  
-- The entire stack scrolls upward continuously  
-- As one block leaves the screen, another is already entering  
-- This creates a smooth, infinite, gap-free scrolling effect  
-
----
-
-## 🎨 Customization
-
-You can modify the following in the code:
-
-### Scroll speed
 ```javascript
-position -= 2;
+position -= 2; // speed
+```
+
+---
+
+## 🛠️ Built with
+
+HTML, CSS and vanilla JavaScript, hosted on GitHub Pages.
+
+| File | What it does |
+| --- | --- |
+| `index.html` | The message form and the display screen |
+| `style.css` | Layout, text size and glow |
+| `script.js` | Fullscreen mode, screen switching and scrolling |
+
+---
+
+## 📜 License
+
+This project is licensed under the [MIT License](LICENSE).
